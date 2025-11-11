@@ -10,8 +10,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp">
-
-        <!-- Discover Title -->
         <TextView
             android:id="@+id/tvDiscover"
             android:layout_width="match_parent"
@@ -23,8 +21,6 @@
             android:gravity="center"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"/>
-
-        <!-- Thêm tên Nguyễn Duy Trường -->
         <TextView
             android:id="@+id/tvName"
             android:layout_width="match_parent"
@@ -34,8 +30,6 @@
             android:textColor="@color/white"
             android:gravity="center"
             android:layout_marginBottom="16dp"/>
-
-        <!-- Illustration Card -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -51,8 +45,6 @@
                 android:scaleType="centerCrop"/>
 
         </androidx.cardview.widget.CardView>
-
-        <!-- Grid of Cards -->
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -61,8 +53,6 @@
             android:alignmentMode="alignMargins"
             android:columnOrderPreserved="false"
             android:useDefaultMargins="false">
-
-            <!-- New Arrival Card -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardNewArrival"
                 android:layout_width="0dp"
@@ -101,8 +91,6 @@
                         android:gravity="center"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-
-            <!-- Link Saved Card -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardLinkSaved"
                 android:layout_width="0dp"
@@ -141,8 +129,6 @@
                         android:gravity="center"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-
-            <!-- My Home Card -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardMyHome"
                 android:layout_width="0dp"
@@ -181,8 +167,6 @@
                         android:gravity="center"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-
-            <!-- Eye Stream Card -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardEyeStream"
                 android:layout_width="0dp"
@@ -221,8 +205,6 @@
                         android:gravity="center"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-
-            <!-- Pro Account Card -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardProAccount"
                 android:layout_width="0dp"
@@ -261,8 +243,6 @@
                         android:gravity="center"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-
-            <!-- Recent Files Card -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardRecentFiles"
                 android:layout_width="0dp"

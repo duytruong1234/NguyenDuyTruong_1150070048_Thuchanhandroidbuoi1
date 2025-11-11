@@ -15,16 +15,12 @@ public class DashboardActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
-
-        // Initialize card views
         cardNewArrival = findViewById(R.id.cardNewArrival);
         cardLinkSaved = findViewById(R.id.cardLinkSaved);
         cardMyHome = findViewById(R.id.cardMyHome);
         cardEyeStream = findViewById(R.id.cardEyeStream);
         cardProAccount = findViewById(R.id.cardProAccount);
         cardRecentFiles = findViewById(R.id.cardRecentFiles);
-
-        // Set click listeners
         cardNewArrival.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

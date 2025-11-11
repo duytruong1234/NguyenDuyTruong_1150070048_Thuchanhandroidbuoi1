@@ -3,8 +3,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF">
-
-    <!-- Profile Picture -->
     <ImageView
         android:id="@+id/ivProfilePicture"
         android:layout_width="200dp"
@@ -16,8 +14,6 @@
         android:contentDescription="Profile Picture"
         android:clickable="true"
         android:focusable="true" />
-
-    <!-- Profile Name -->
     <TextView
         android:id="@+id/tvProfileName"
         android:layout_width="wrap_content"
@@ -29,8 +25,6 @@
         android:textSize="28sp"
         android:textStyle="bold"
         android:textColor="#000000" />
-
-    <!-- Phone Section -->
     <LinearLayout
         android:id="@+id/llPhoneSection"
         android:layout_width="match_parent"
@@ -42,8 +36,6 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="16dp">
-
-        <!-- Call Icon -->
         <ImageView
             android:id="@+id/ivCallIcon"
             android:layout_width="48dp"
@@ -53,8 +45,6 @@
             android:clickable="true"
             android:focusable="true"
             android:padding="8dp" />
-
-        <!-- Phone Numbers -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -80,8 +70,6 @@
 
         </LinearLayout>
     </LinearLayout>
-
-    <!-- Email Section -->
     <LinearLayout
         android:id="@+id/llEmailSection"
         android:layout_width="match_parent"
@@ -93,8 +81,6 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="16dp">
-
-        <!-- Email Icon -->
         <ImageView
             android:id="@+id/ivEmailIcon"
             android:layout_width="48dp"
@@ -102,8 +88,6 @@
             android:src="@android:drawable/ic_dialog_email"
             android:contentDescription="Email Icon"
             android:padding="8dp" />
-
-        <!-- Email -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -126,7 +110,6 @@
                 android:text="Mobile"
                 android:textSize="14sp"
                 android:textColor="#666666" />
-            <!-- Tên người dùng -->
             <TextView
                 android:id="@+id/tvName"
                 android:layout_width="wrap_content"

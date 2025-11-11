@@ -4,8 +4,6 @@
     android:layout_height="match_parent"
     android:background="@drawable/gradient_background"
     android:padding="20dp">
-
-    <!-- Container cho nội dung chính -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -15,8 +13,6 @@
         android:background="@drawable/card_background"
         android:padding="30dp"
         android:elevation="8dp">
-
-        <!-- Tiêu đề -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -25,8 +21,6 @@
             android:textStyle="bold"
             android:textColor="#4A90E2"
             android:layout_marginBottom="30dp"/>
-
-        <!-- Số hiển thị -->
         <TextView
             android:id="@+id/tvNumber"
             android:layout_width="wrap_content"
@@ -37,8 +31,6 @@
             android:textColor="#FF5252"
             android:layout_marginBottom="20dp"
             android:fontFamily="sans-serif-medium"/>
-
-        <!-- Hình xúc xắc - Sẽ hiển thị file PNG -->
         <ImageView
             android:id="@+id/ivDice"
             android:layout_width="220dp"
@@ -58,8 +50,6 @@
             android:textColor="#9E9E9E"
             android:layout_marginBottom="25dp"
             android:fontFamily="sans-serif-light"/>
-
-        <!-- Nút Random -->
         <Button
             android:id="@+id/btnRoll"
             android:layout_width="match_parent"

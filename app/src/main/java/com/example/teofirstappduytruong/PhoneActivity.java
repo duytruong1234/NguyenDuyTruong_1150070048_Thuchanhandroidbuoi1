@@ -20,21 +20,16 @@ public class PhoneActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Use a dedicated layout for the phone/calls UI
         setContentView(R.layout.activity_phone);
-        // Khởi tạo các thành phần
         etPhoneNumber = findViewById(R.id.etPhoneNumber);
-        // Nếu được mở bằng Intent với extra "phone_number", thì tự động điền trường số
         Intent incoming = getIntent();
         if (incoming != null && incoming.hasExtra("phone_number")) {
             String phoneFromProfile = incoming.getStringExtra("phone_number");
             if (phoneFromProfile != null && !phoneFromProfile.trim().isEmpty()) {
-                // Loại bỏ ký tự không phải số (giữ + nếu có)
                 String normalized = phoneFromProfile.replaceAll("[^+0-9]", "");
                 etPhoneNumber.setText(normalized);
             }
         }
-        // Make these local since they're only used inside onCreate
         Button btnCall = findViewById(R.id.btnCall);
         Button btnSMS = findViewById(R.id.btnSMS);
         btnCall.setOnClickListener(new View.OnClickListener() {
@@ -49,12 +44,6 @@ public class PhoneActivity extends AppCompatActivity {
                 sendSMS();
             }
         });
-
-        // Removed auto-call-on-launch behaviour. Now PhoneActivity will only make a call
-        // when the user explicitly taps the call button in this UI.
-
-        // Nếu Intent yêu cầu auto_call (ví dụ: vừa bấm icon cuộc gọi trên Profile),
-        // thì khởi tạo cuộc gọi ngay sau khi UI đã được thiết lập.
         boolean autoCall = false;
         if (incoming != null) {
             autoCall = incoming.getBooleanExtra("auto_call", false);

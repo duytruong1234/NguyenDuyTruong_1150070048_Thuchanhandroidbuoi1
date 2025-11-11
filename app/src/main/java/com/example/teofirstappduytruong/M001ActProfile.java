@@ -20,59 +20,42 @@ public class M001ActProfile extends AppCompatActivity {
     private TextView tvProfileName;
     private TextView tvProfileEmail;
     private TextView tvProfilePhone;
-
-    // Request code for runtime CALL_PHONE permission
     private static final int REQUEST_CALL_PERMISSION = 100;
-    // Store phone to call after permission is granted
     private String pendingPhoneToCall = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_m001_act_profile);
-
-        // Khởi tạo các thành phần
         ivProfilePicture = findViewById(R.id.ivProfilePicture);
         ivCallIcon = findViewById(R.id.ivCallIcon);
         tvProfileName = findViewById(R.id.tvProfileName);
         tvProfileEmail = findViewById(R.id.tvProfileEmail);
         tvProfilePhone = findViewById(R.id.tvProfilePhone);
-
-        // Thiết lập thông tin profile
         tvProfileName.setText("Ali Connors");
         tvProfileEmail.setText("aliconnors@example.com");
         tvProfilePhone.setText("(650) 555-1234");
-
-        // Xử lý sự kiện click vào icon cuộc gọi
         ivCallIcon.setOnClickListener(v -> {
-            // Gọi trực tiếp mà không qua màn hình PhoneActivity
             String phone = tvProfilePhone.getText().toString().trim();
-            // Chuẩn hoá: bỏ ký tự không phải số (giữ + nếu có)
             final String normalized = phone.replaceAll("[^+0-9]", "");
             if (normalized.isEmpty()) {
                 Toast.makeText(M001ActProfile.this, "Số điện thoại không hợp lệ", Toast.LENGTH_SHORT).show();
                 return;
             }
-            // Nếu đã có quyền thì gọi luôn, nếu không thì request quyền
             if (ContextCompat.checkSelfPermission(M001ActProfile.this, Manifest.permission.CALL_PHONE)
                     == PackageManager.PERMISSION_GRANTED) {
                 Intent callIntent = new Intent(Intent.ACTION_CALL);
                 callIntent.setData(Uri.parse("tel:" + normalized));
                 startActivity(callIntent);
             } else {
-                // Lưu số tạm để gọi sau khi user cấp quyền
                 pendingPhoneToCall = normalized;
                 ActivityCompat.requestPermissions(M001ActProfile.this,
                         new String[]{Manifest.permission.CALL_PHONE},
                         REQUEST_CALL_PERMISSION);
             }
         });
-
-        // Có thể thêm click cho profile picture để chuyển sang cuộc gọi
         ivProfilePicture.setOnClickListener(v -> {
-            // Chuyển sang PhoneActivity
             Intent intent = new Intent(M001ActProfile.this, PhoneActivity.class);
-            // truyền số điện thoại từ profile sang PhoneActivity
             String phone = tvProfilePhone.getText().toString().trim();
             intent.putExtra("phone_number", phone);
             startActivity(intent);
@@ -92,7 +75,6 @@ public class M001ActProfile extends AppCompatActivity {
             } else {
                 Toast.makeText(this, "Cần cấp quyền để gọi điện", Toast.LENGTH_SHORT).show();
             }
-            // clear pending number regardless
             pendingPhoneToCall = null;
         }
     }

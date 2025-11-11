@@ -12,8 +12,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        // Khởi tạo các thành phần
         etNumber1 = findViewById(R.id.etNumber1);
         etNumber2 = findViewById(R.id.etNumber2);
         etResult = findViewById(R.id.etResult);
@@ -23,8 +21,6 @@ public class MainActivity extends AppCompatActivity {
         btnMultiply = findViewById(R.id.btnMultiply);
         btnDivide = findViewById(R.id.btnDivide);
         btnModulo = findViewById(R.id.btnModulo);
-
-        // Xử lý sự kiện cho các nút
         btnAdd.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -64,8 +60,6 @@ public class MainActivity extends AppCompatActivity {
     private void calculate(char operator) {
         String str1 = etNumber1.getText().toString();
         String str2 = etNumber2.getText().toString();
-
-        // Kiểm tra đầu vào
         if (str1.isEmpty() || str2.isEmpty()) {
             Toast.makeText(this, "Vui lòng nhập đầy đủ 2 số!", Toast.LENGTH_SHORT).show();
             return;

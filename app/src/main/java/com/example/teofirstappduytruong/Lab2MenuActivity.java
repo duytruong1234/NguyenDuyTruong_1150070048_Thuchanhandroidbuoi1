@@ -14,12 +14,8 @@ public class Lab2MenuActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lab2_menu);
-
-        // Khởi tạo các nút
         btnGoToSplash = findViewById(R.id.btnGoToSplash);
         btnGoToProfile = findViewById(R.id.btnGoToProfile);
-
-        // Xử lý sự kiện nút "GO TO SPLASH SCREEN (ANIMAL SOUND)"
         btnGoToSplash.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -27,8 +23,6 @@ public class Lab2MenuActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-
-        // Xử lý sự kiện nút "GO TO PROFILE SCREEN (STAFF PROFILE)"
         btnGoToProfile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
